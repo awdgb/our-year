@@ -92,7 +92,7 @@
     transform: rotate(-12deg); filter: drop-shadow(0 2px 3px rgba(0,0,0,.25));
   }
 
-  /* ОБЪЁМНЫЕ РОЖКИ */
+  /* ОБЪЁМНЫЕ РОЖКИ — как шапка */
   .antlers {
     position: absolute; top: -1.05em; right: -0.38em;
     width: 1.35em; height: auto; pointer-events: none;
@@ -161,6 +161,7 @@
   .s8-stars { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
   .s8-star { position: absolute; border-radius: 50%; background: #fff; box-shadow: 0 0 6px #fff; opacity: .6; animation: twinkle 2s ease-in-out infinite alternate; }
 
+  /* Ракета */
   .fw-rocket {
     position: absolute; width: 9px; height: 9px; border-radius: 50%;
     background: radial-gradient(circle, #fff 25%, var(--rc, #fff) 65%, transparent 100%);
@@ -187,30 +188,31 @@
   .slide.active .rocket-right  { animation: rocketRight  0.9s cubic-bezier(.25,.5,.4,1) 0.45s forwards; }
 
   @keyframes rocketTop {
-    0% { top: 2%; opacity: 0; transform: scale(.3); }
-    15% { opacity: 1; transform: scale(1); }
-    85% { top: 48%; opacity: 1; transform: scale(1); }
-    100% { top: 50%; opacity: 0; transform: scale(.7); }
+    0%   { top: 2%;   opacity: 0; transform: scale(.3); }
+    15%  { opacity: 1; transform: scale(1); }
+    85%  { top: 48%;  opacity: 1; transform: scale(1); }
+    100% { top: 50%;  opacity: 0; transform: scale(.7); }
   }
   @keyframes rocketBottom {
-    0% { bottom: 2%; opacity: 0; transform: scale(.3); }
-    15% { opacity: 1; transform: scale(1); }
-    85% { bottom: 48%; opacity: 1; transform: scale(1); }
+    0%   { bottom: 2%;  opacity: 0; transform: scale(.3); }
+    15%  { opacity: 1; transform: scale(1); }
+    85%  { bottom: 48%; opacity: 1; transform: scale(1); }
     100% { bottom: 50%; opacity: 0; transform: scale(.7); }
   }
   @keyframes rocketLeft {
-    0% { left: 2%; opacity: 0; transform: scale(.3); }
-    15% { opacity: 1; transform: scale(1); }
-    85% { left: 48%; opacity: 1; transform: scale(1); }
+    0%   { left: 2%;  opacity: 0; transform: scale(.3); }
+    15%  { opacity: 1; transform: scale(1); }
+    85%  { left: 48%; opacity: 1; transform: scale(1); }
     100% { left: 50%; opacity: 0; transform: scale(.7); }
   }
   @keyframes rocketRight {
-    0% { right: 2%; opacity: 0; transform: scale(.3); }
-    15% { opacity: 1; transform: scale(1); }
-    85% { right: 48%; opacity: 1; transform: scale(1); }
+    0%   { right: 2%;  opacity: 0; transform: scale(.3); }
+    15%  { opacity: 1; transform: scale(1); }
+    85%  { right: 48%; opacity: 1; transform: scale(1); }
     100% { right: 50%; opacity: 0; transform: scale(.7); }
   }
 
+  /* Взрыв */
   .firework {
     position: absolute; top: 50%; left: 50%;
     width: 300px; height: 300px; z-index: 3;
@@ -420,6 +422,8 @@
               <stop offset="100%" stop-color="#3e2723"/>
             </linearGradient>
           </defs>
+
+          <!-- Контур (тёмный) -->
           <g stroke="#2c1a12" stroke-width="6.8" fill="none" stroke-linecap="round" stroke-linejoin="round">
             <path d="M24,45 C22,38 19,31 16,24 C14,18 12,12 10,5"/>
             <path d="M20,35 C16,33 12,30 6,26"/>
@@ -430,6 +434,8 @@
             <path d="M36,24 C39,21 43,18 47,14"/>
             <path d="M40,14 C43,11 46,8 49,5"/>
           </g>
+
+          <!-- Основная заливка (градиент, свет слева-сверху) -->
           <g stroke="url(#antlerGrad)" stroke-width="4.8" fill="none" stroke-linecap="round" stroke-linejoin="round">
             <path d="M24,45 C22,38 19,31 16,24 C14,18 12,12 10,5"/>
             <path d="M20,35 C16,33 12,30 6,26"/>
@@ -440,6 +446,8 @@
             <path d="M36,24 C39,21 43,18 47,14"/>
             <path d="M40,14 C43,11 46,8 49,5"/>
           </g>
+
+          <!-- Светлый блик по центру (объём-«трубочка») -->
           <g stroke="#e8d5cc" stroke-width="1.3" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.8">
             <path d="M24,45 C22,38 19,31 16,24 C14,18 12,12 10,5"/>
             <path d="M20,35 C16,33 12,30 6,26"/>
@@ -450,6 +458,8 @@
             <path d="M36,24 C39,21 43,18 47,14"/>
             <path d="M40,14 C43,11 46,8 49,5"/>
           </g>
+
+          <!-- Маленькие светлые кончики (как пушистые tip'ы) -->
           <g fill="#efe5e2" opacity="0.9">
             <circle cx="10" cy="5"  r="2.1"/>
             <circle cx="6"  cy="26" r="2.1"/>
@@ -584,113 +594,42 @@
     </div>
   </div>
 
-  <!-- SLIDE 7 — ЯРКО-СИНЯЯ КОРОБКА -->
+  <!-- SLIDE 7 -->
   <div class="slide" data-slide="7">
     <div class="condom-scene">
       <svg viewBox="0 0 340 300">
         <defs>
-          <radialGradient id="boxShadow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#000" stop-opacity=".4"/><stop offset="70%" stop-color="#000" stop-opacity=".18"/><stop offset="100%" stop-color="#000" stop-opacity="0"/></radialGradient>
-
-          <!-- Синие грани -->
-          <linearGradient id="boxFront" x1="0" x2="1" y1="0" y2="1">
-            <stop offset="0%" stop-color="#64b5f6"/>
-            <stop offset="35%" stop-color="#1e88e5"/>
-            <stop offset="75%" stop-color="#1565c0"/>
-            <stop offset="100%" stop-color="#0d47a1"/>
-          </linearGradient>
-          <linearGradient id="boxTop" x1="0" x2="1" y1="0" y2="1">
-            <stop offset="0%" stop-color="#e3f2fd"/>
-            <stop offset="45%" stop-color="#90caf9"/>
-            <stop offset="100%" stop-color="#42a5f5"/>
-          </linearGradient>
-          <linearGradient id="boxSide" x1="0" x2="1" y1="0" y2="1">
-            <stop offset="0%" stop-color="#1565c0"/>
-            <stop offset="55%" stop-color="#0d47a1"/>
-            <stop offset="100%" stop-color="#06285e"/>
-          </linearGradient>
-          <linearGradient id="boxAccent" x1="0" x2="1" y1="0" y2="1">
-            <stop offset="0%" stop-color="#82b1ff"/>
-            <stop offset="50%" stop-color="#2979ff"/>
-            <stop offset="100%" stop-color="#0d47a1"/>
-          </linearGradient>
-          <linearGradient id="gloss" x1="0" x2="1" y1="0" y2="1">
-            <stop offset="0%" stop-color="#ffffff" stop-opacity=".65"/>
-            <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
-          </linearGradient>
-
-          <!-- Бейдж и сердце оставляем красными для контраста -->
-          <linearGradient id="boxBadge" x1="0" x2="1" y1="0" y2="1">
-            <stop offset="0%" stop-color="#ef5350"/>
-            <stop offset="55%" stop-color="#d32f2f"/>
-            <stop offset="100%" stop-color="#8e0000"/>
-          </linearGradient>
-
-          <filter id="boxDrop" x="-20%" y="-20%" width="140%" height="150%">
-            <feDropShadow dx="0" dy="10" stdDeviation="9" flood-color="#001a3a" flood-opacity=".45"/>
-          </filter>
-          <filter id="textShadow" x="-20%" y="-20%" width="140%" height="140%">
-            <feDropShadow dx="0" dy="1.5" stdDeviation="1.5" flood-color="#06285e" flood-opacity=".65"/>
-          </filter>
+          <radialGradient id="boxShadow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#000" stop-opacity=".38"/><stop offset="70%" stop-color="#000" stop-opacity=".16"/><stop offset="100%" stop-color="#000" stop-opacity="0"/></radialGradient>
+          <linearGradient id="boxFront" x1="0" x2="1" y1="0" y2="1"><stop offset="0%" stop-color="#ffffff"/><stop offset="65%" stop-color="#f4f4f4"/><stop offset="100%" stop-color="#e5e5e5"/></linearGradient>
+          <linearGradient id="boxTop" x1="0" x2="1" y1="0" y2="1"><stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#f1f1f1"/></linearGradient>
+          <linearGradient id="boxSide" x1="0" x2="1" y1="0" y2="1"><stop offset="0%" stop-color="#e6e6e6"/><stop offset="100%" stop-color="#b7b7b7"/></linearGradient>
+          <linearGradient id="boxRed" x1="0" x2="1" y1="0" y2="1"><stop offset="0%" stop-color="#ef5350"/><stop offset="55%" stop-color="#d32f2f"/><stop offset="100%" stop-color="#9a0000"/></linearGradient>
+          <linearGradient id="gloss" x1="0" x2="1" y1="0" y2="1"><stop offset="0%" stop-color="#ffffff" stop-opacity=".75"/><stop offset="100%" stop-color="#ffffff" stop-opacity="0"/></linearGradient>
+          <filter id="boxDrop" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="10" stdDeviation="9" flood-color="#000" flood-opacity=".25"/></filter>
         </defs>
-
-        <ellipse cx="170" cy="256" rx="128" ry="21" fill="url(#boxShadow)"/>
-
+        <ellipse cx="170" cy="256" rx="126" ry="20" fill="url(#boxShadow)"/>
         <g filter="url(#boxDrop)">
-          <!-- Верхняя грань -->
-          <path d="M78,80 L118,46 L300,46 L260,80 Z" fill="url(#boxTop)" stroke="#1565c0" stroke-width="1.3"/>
-          <path d="M118,46 L300,46 L288,57 L110,57 Z" fill="#ffffff" opacity=".38"/>
-          <path d="M86,74 L266,74" stroke="#ffffff" stroke-width="2" opacity=".55"/>
-
-          <!-- Боковая грань -->
-          <path d="M260,80 L300,46 L300,190 L260,224 Z" fill="url(#boxSide)" stroke="#06285e" stroke-width="1.3"/>
-          <path d="M278,67 L288,59 L288,197 L278,207 Z" fill="url(#boxAccent)" opacity=".9"/>
-          <path d="M262,82 L300,48" stroke="#ffffff" stroke-width="1.6" opacity=".5"/>
-          <path d="M264,86 L298,55" stroke="#90caf9" stroke-width="1" opacity=".5"/>
-
-          <!-- Передняя грань -->
-          <path d="M78,80 H260 V218 Q260,224 254,224 H84 Q78,224 78,218 Z" fill="url(#boxFront)" stroke="#0d47a1" stroke-width="1.6"/>
-          <!-- Внутренняя светлая рамка -->
-          <path d="M88,90 H250 V214 H88 Z" fill="none" stroke="#bbdefb" stroke-width="1.3" opacity=".65"/>
-          <path d="M92,94 H246 V210 H92 Z" fill="none" stroke="#64b5f6" stroke-width="0.8" opacity=".45"/>
-
-          <!-- Глянец -->
-          <path d="M82,84 L250,84 L250,118 L82,144 Z" fill="url(#gloss)" opacity=".7"/>
-          <path d="M82,84 L118,84 L82,104 Z" fill="#ffffff" opacity=".28"/>
-
-          <!-- Логотип -->
-          <text x="169" y="121" text-anchor="middle"
-                font-family="Segoe UI, Arial, sans-serif" font-weight="900"
-                font-size="26" fill="#ffffff" letter-spacing="3" filter="url(#textShadow)">CONTEX</text>
-          <text x="169" y="137" text-anchor="middle"
-                font-family="Segoe UI, Arial, sans-serif" font-weight="700"
-                font-size="9" fill="#bbdefb" letter-spacing="3">CLASSIC</text>
-          <path d="M112,147 H226" stroke="#bbdefb" stroke-width="1.4" opacity=".7"/>
-
-          <!-- Бейдж 12 -->
-          <circle cx="236" cy="103" r="12.5" fill="url(#boxBadge)" stroke="#ffffff" stroke-width="1.3"/>
-          <text x="236" y="107.5" text-anchor="middle"
-                font-family="Segoe UI, Arial, sans-serif" font-weight="900"
-                font-size="11.5" fill="#fff">12</text>
-
-          <!-- Фраза белым по синему -->
+          <path d="M78,80 L118,46 L300,46 L260,80 Z" fill="url(#boxTop)" stroke="#cfcfcf" stroke-width="1.2"/>
+          <path d="M118,46 L300,46 L288,57 L110,57 Z" fill="#ffffff" opacity=".55"/>
+          <path d="M84,76 L264,76" stroke="#d32f2f" stroke-width="2.2" opacity=".75"/>
+          <path d="M260,80 L300,46 L300,190 L260,224 Z" fill="url(#boxSide)" stroke="#bdbdbd" stroke-width="1.2"/>
+          <path d="M278,67 L288,59 L288,197 L278,207 Z" fill="url(#boxRed)" opacity=".88"/>
+          <path d="M262,82 L300,48" stroke="#ffffff" stroke-width="1.5" opacity=".45"/>
+          <path d="M78,80 H260 V218 Q260,224 254,224 H84 Q78,224 78,218 Z" fill="url(#boxFront)" stroke="#cccccc" stroke-width="1.5"/>
+          <path d="M88,90 H250 V214 H88 Z" fill="none" stroke="#e53935" stroke-width="1.2" opacity=".55"/>
+          <path d="M82,84 L250,84 L250,112 L82,136 Z" fill="url(#gloss)" opacity=".65"/>
+          <text x="169" y="122" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="900" font-size="26" fill="#d32f2f" letter-spacing="3">CONTEX</text>
+          <text x="169" y="138" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="700" font-size="9" fill="#777" letter-spacing="3">CLASSIC</text>
+          <path d="M112,148 H226" stroke="#d32f2f" stroke-width="1.4" opacity=".65"/>
+          <circle cx="236" cy="103" r="12.5" fill="url(#boxRed)" stroke="#ffffff" stroke-width="1.2"/>
+          <text x="236" y="107.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="900" font-size="11.5" fill="#fff">12</text>
           <g class="box-phrase">
-            <text x="169" y="176" text-anchor="middle"
-                  font-family="Segoe UI, Arial, sans-serif" font-weight="900"
-                  font-size="17" fill="#ffffff" filter="url(#textShadow)">а секались</text>
-            <text x="169" y="201" text-anchor="middle"
-                  font-family="Segoe UI, Arial, sans-serif" font-weight="900"
-                  font-size="17" fill="#ffffff" filter="url(#textShadow)">около 400 раз <tspan fill="#ff5252">❤️</tspan></text>
+            <text x="169" y="176" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="900" font-size="17" fill="#111">а секались</text>
+            <text x="169" y="201" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="900" font-size="17" fill="#111">около 400 раз <tspan fill="#e53935">❤️</tspan></text>
           </g>
-
-          <!-- Нижняя волна и подпись -->
-          <path d="M90,211 Q122,205 152,211 T250,211"
-                fill="none" stroke="#bbdefb" stroke-width="2" opacity=".55"/>
-          <text x="169" y="219" text-anchor="middle"
-                font-family="Segoe UI, Arial, sans-serif" font-weight="600"
-                font-size="7.5" fill="#bbdefb" letter-spacing="1.5" opacity=".9">12 ШТ • CLASSIC</text>
-
-          <!-- Отражение снизу -->
-          <path d="M78,224 L260,224 L300,190 L300,202 L260,236 L78,236 Z" fill="#001a3a" opacity=".22"/>
+          <path d="M90,211 Q122,205 152,211 T250,211" fill="none" stroke="#e53935" stroke-width="2" opacity=".45"/>
+          <text x="169" y="219" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="600" font-size="7.5" fill="#999" letter-spacing="1.5">12 ШТ • CLASSIC</text>
+          <path d="M78,224 L260,224 L300,190 L300,202 L260,236 L78,236 Z" fill="#000" opacity=".07"/>
         </g>
       </svg>
     </div>
@@ -700,11 +639,13 @@
   <div class="slide" data-slide="8">
     <div class="s8-stars" id="s8Stars"></div>
 
+    <!-- Ракеты, летящие с 4 сторон -->
     <div class="fw-rocket rocket-top"></div>
     <div class="fw-rocket rocket-bottom"></div>
     <div class="fw-rocket rocket-left"></div>
     <div class="fw-rocket rocket-right"></div>
 
+    <!-- Взрывы в центре -->
     <svg class="firework fw-top" id="fwTop" viewBox="0 0 260 260" filter="url(#fwGlow)"></svg>
     <svg class="firework fw-bottom" id="fwBottom" viewBox="0 0 260 260" filter="url(#fwGlow)"></svg>
     <svg class="firework fw-left" id="fwLeft" viewBox="0 0 260 260" filter="url(#fwGlow)"></svg>
